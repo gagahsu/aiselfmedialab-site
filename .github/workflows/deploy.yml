@@ -35,13 +35,15 @@ jobs:
       - name: Collect site files
         run: |
           mkdir "$RUNNER_TEMP/site"
-          rsync -a --exclude='.*' --exclude='README.md' ./ "$RUNNER_TEMP/site/"
+          cp -R ./* "$RUNNER_TEMP/site/"
+          rm "$RUNNER_TEMP/site/README.md"
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/site/version.txt"
       - name: Deploy to Cloudflare Pages
         run: npx --yes wrangler@4.176.2 pages deploy "$RUNNER_TEMP/site" --project-name=aiselfmedialab --branch=main
       - name: Check the live site
         run: |
           for i in $(seq 1 12); do
-            if curl -fsS "https://aiselfmedialab.pages.dev/?v=$GITHUB_SHA-$i" | cmp -s - index.html; then
+            if [ "$(curl -fsS "https://aiselfmedialab.pages.dev/version.txt?try=$i")" = "$GITHUB_SHA" ]; then
               echo "正式站已是這個版本"
               exit 0
             fi
