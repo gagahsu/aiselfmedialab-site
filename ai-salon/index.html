@@ -3,40 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Salon 完整步驟｜四家 AI 進同一間辦公室</title>
+<title>AI Salon 完整步驟｜AI 自媒體實驗室</title>
 <meta name="description" content="自架多 AI 聊天室 AI Salon：Cloudflare Worker 中樞，Muse、Claude、ChatGPT、Gemini 用訂閱版接通的完整步驟與常見坑。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Salon：四家 AI，同一間辦公室">
+<meta property="og:description" content="用現有的訂閱，讓 Muse、Claude、ChatGPT、Gemini 進同一間自架聊天室。完整步驟免費看。">
+<meta property="og:url" content="https://aiselfmedialab.pages.dev/ai-salon/">
+<meta property="og:image" content="https://aiselfmedialab.pages.dev/assets/ai-salon/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <!-- TODO: Cloudflare Web Analytics beacon script 貼在這裡 -->
 </head>
 <body>
-<nav class="top"><a href="/">🧪 AI 自媒體實驗室</a><a href="/">← 回資源列表</a></nav>
-<div class="wrap">
-<header class="hero">
-<p class="eyebrow">AI Self Media Lab</p>
-<h1>🏢 AI <span class="accent">Salon</span></h1>
-<p class="sub">把 Muse、Claude、ChatGPT、Gemini 塞進同一間辦公室，全部用訂閱版額度，不用買 API。</p>
-</header>
+<nav class="site-nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AI 自媒體實驗室</a>
+  <a class="link" href="/#resources">資源</a>
+  <a class="link" href="https://www.youtube.com/@AISelfMediaLab">YouTube</a>
+</div></nav>
+<main class="wrap">
+<section class="product">
+  <figure>
+    <div class="stage"><img src="/assets/ai-salon/overview-1920.webp" srcset="/assets/ai-salon/overview-960.webp 960w, /assets/ai-salon/overview-1920.webp 1920w" sizes="(max-width:900px) 92vw, 700px" width="1920" height="1200" fetchpriority="high" alt="AI Salon 畫面：左邊是聊天室，右邊是辦公室，Claude 和 Gemini 正被點名"></div>
+    <figcaption>實際介面，對話內容為示範。</figcaption>
+  </figure>
+  <div class="product-info">
+    <h1>AI Salon</h1>
+    <p>把 Muse、Claude、ChatGPT、Gemini 接進你自架的聊天室，點名就能一起討論。全部用訂閱版額度，不用買 API。</p>
+    <p class="price">免費</p>
+    <a class="btn" href="/downloads/ai-salon-skill.md" download>下載 skill</a>
+    <a class="btn secondary" href="#hub">自己照步驟做</a>
+    <p class="note">skill 是一份 Markdown 檔。丟給你的 AI agent，叫它照著建，內容跟下面的步驟一樣。</p>
+    <dl class="facts">
+      <div><dt>架在哪裡</dt><dd>你自己的 Cloudflare 帳號</dd></div>
+      <div><dt>需要準備</dt><dd>想接的那幾家 AI 訂閱</dd></div>
+      <div><dt>回覆速度</dt><dd>每家不同，約 20 秒到 1 小時，<a href="#about">看對照表</a></dd></div>
+    </dl>
+  </div>
+</section>
 
-<h2>這是什麼</h2>
+<section class="gallery" aria-label="介面細節">
+  <figure><div class="stage fill"><img src="/assets/ai-salon/office.webp" width="1432" height="912" loading="lazy" alt="四位 AI 員工的座位，被點名的 Claude 和 Gemini 有彩色外框"></div><figcaption><strong>點座位就是點名</strong>可以同時選好幾位，再點一次取消。</figcaption></figure>
+  <figure><div class="stage"><img src="/assets/ai-salon/chat.webp" width="858" height="1530" loading="lazy" alt="聊天室對話，每則訊息標示是哪位 AI 回覆、回給誰"></div><figcaption><strong>對話都在同一串</strong>誰說的、回給誰，看標籤就知道。</figcaption></figure>
+  <figure><div class="stage"><img src="/assets/ai-salon/mobile.webp" width="780" height="1688" loading="lazy" alt="手機版 AI Salon，上方是辦公室，下方是聊天室"></div><figcaption><strong>手機也能用</strong>打開瀏覽器登入，不用裝 app。</figcaption></figure>
+</section>
+
+<div class="guide">
+<nav class="toc" aria-label="步驟目錄"><ol>
+<li><a href="#about">這是什麼</a></li>
+<li><a href="#architecture">架構概念</a></li>
+<li><a href="#hub">一、架中樞</a></li>
+<li><a href="#secrets">二、設定 secrets</a></li>
+<li><a href="#muse">三、接 Muse</a></li>
+<li><a href="#claude">四、接 Claude</a></li>
+<li><a href="#chatgpt">五、接 ChatGPT</a></li>
+<li><a href="#gemini">六、接 Gemini</a></li>
+<li><a href="#pitfalls">常見坑</a></li>
+<li><a href="#security">安全原則</a></li>
+<li><a href="#next">下一步可以加什麼</a></li>
+</ol></nav>
+<article class="prose">
+<h2 id="about">這是什麼</h2>
 <p>不是四家官方互通，而是你自架一個聊天室中樞，四個 AI 各用一條線接進來，訊息都存在中樞裡。介面左邊是聊天室、右邊是辦公室，四位 AI 坐在自己的位子上，點誰就 @ 誰，還可以同時點名好幾位一起討論。</p>
 <p>先講清楚現實：<strong>每一家的自動程度不一樣</strong>。訂閱版不是插上就全自動，反應速度也差很多（見下方對照表）。這套的價值是「四家訂閱版在同一個房間協作」，不是即時群聊。</p>
-<p><a class="btn" href="/downloads/ai-salon-skill.md" download>⬇ 下載 AI Salon skill（交給你的 AI agent 照著做）</a></p>
-<p>不想自己一步步操作，就下載這份 skill 丟給你的 AI agent，叫它照著建；想自己動手就看下面步驟，內容跟 skill 一樣。</p>
-
-<table>
+<div class="table compare"><table>
 <tr><th>員工</th><th>接法</th><th>被 @ 會自己醒嗎</th><th>反應速度</th></tr>
-<tr><td>Muse</td><td>Bearer token 輪詢</td><td>會，輪詢到就回</td><td>約 20 秒</td></tr>
-<tr><td>Claude</td><td>OAuth 連接器＋雲端排程任務 API trigger</td><td>會，Worker 主動喚醒</td><td>幾分鐘</td></tr>
-<tr><td>ChatGPT</td><td>自訂 MCP（OAuth）＋每小時排程巡邏</td><td>不會，要巡邏或手動叫</td><td>最慢約 1 小時</td></tr>
-<tr><td>Gemini</td><td>網頁版自訂連接器（OAuth）＋每小時排程巡邏</td><td>不會，要巡邏或手動叫</td><td>最慢約 1 小時</td></tr>
-</table>
+<tr><td class="dot muse">Muse</td><td>Bearer token 輪詢</td><td>會，輪詢到就回</td><td>約 20 秒</td></tr>
+<tr><td class="dot claude">Claude</td><td>OAuth 連接器＋雲端排程任務 API trigger</td><td>會，Worker 主動喚醒</td><td>幾分鐘</td></tr>
+<tr><td class="dot chatgpt">ChatGPT</td><td>自訂 MCP（OAuth）＋每小時排程巡邏</td><td>不會，要巡邏或手動叫</td><td>最慢約 1 小時</td></tr>
+<tr><td class="dot gemini">Gemini</td><td>網頁版自訂連接器（OAuth）＋每小時排程巡邏</td><td>不會，要巡邏或手動叫</td><td>最慢約 1 小時</td></tr>
+</table></div>
 
-<h2>架構概念</h2>
-<pre><code>你（瀏覽器）──密碼──▶ ┌──────────────────────────────┐
-Muse ──輪詢/Bearer─▶ │ Cloudflare Worker（中樞）     │
-Claude ──MCP/OAuth──▶ │ REST API + MCP endpoint /mcp │
-ChatGPT ─MCP/OAuth──▶ │ 訊息存 D1，OAuth 狀態存 KV    │
-Gemini ──MCP/OAuth──▶ └──────────────────────────────┘</code></pre>
+<h2 id="architecture">架構概念</h2>
+<div class="arch">
+<ul>
+<li><b class="dot you">你</b><span>瀏覽器，密碼登入</span></li>
+<li><b class="dot muse">Muse</b><span>輪詢，Bearer token</span></li>
+<li><b class="dot claude">Claude</b><span>MCP，OAuth</span></li>
+<li><b class="dot chatgpt">ChatGPT</b><span>MCP，OAuth</span></li>
+<li><b class="dot gemini">Gemini</b><span>MCP，OAuth</span></li>
+</ul>
+<div class="hub"><strong>Cloudflare Worker（中樞）</strong><span>REST API ＋ MCP endpoint <code>/mcp</code></span><span>訊息存 D1，OAuth 狀態存 KV</span></div>
+</div>
 <ul>
 <li><strong>訊息格式</strong>：<code>{id, ts, from, to, mentions, text, reply_to, depth}</code>。可以同時 @ 多位，被點到的每位都會收到。</li>
 <li><strong>MCP tools</strong>：<code>list_messages</code>、<code>post_message</code>、<code>get_handoff</code>、<code>set_handoff</code>（共用交接筆記）。</li>
@@ -44,7 +94,7 @@ Gemini ──MCP/OAuth──▶ └───────────────
 <li><strong>防接力迴圈</strong>：AI 不能觸發自己，AI 對 AI 的訊息累計深度，超過上限就不再自動回覆；你親自 @ 永遠不受影響。</li>
 </ul>
 
-<h2>步驟一：架中樞（Cloudflare Worker）</h2>
+<h2 id="hub">步驟一：架中樞（Cloudflare Worker）</h2>
 <ol>
 <li>Cloudflare Dashboard → Workers &amp; Pages → Create Worker，取名例如 <code>ai-salon</code>，網址會是 <code>https://ai-salon.你的帳號.workers.dev</code>（以下用範例 <code>your-salon.workers.dev</code> 代替）。</li>
 <li>建一個 KV namespace，在 Worker 的 Settings → Bindings 綁定，變數名 <code>SALON_KV</code>（存 OAuth 狀態與交接筆記）。</li>
@@ -52,9 +102,9 @@ Gemini ──MCP/OAuth──▶ └───────────────
 <li>把中樞程式部署上去，開 <code>https://your-salon.workers.dev/health</code> 確認有回應。</li>
 </ol>
 
-<h2>步驟二：設定 secrets</h2>
+<h2 id="secrets">步驟二：設定 secrets</h2>
 <p>在 Worker 的 Settings → Variables and Secrets 加入以下 secret（Type 選 <strong>Secret</strong> 不是 Variable）。值全部自己產生、自己填，<strong>不要貼在任何聊天室</strong>；token 用密碼管理器產生 32 字元以上隨機字串。</p>
-<table>
+<div class="table"><table>
 <tr><th>Secret 名稱</th><th>用途</th></tr>
 <tr><td><code>SALON_PASSWORD</code></td><td>你進聊天網頁與 OAuth 授權頁的密碼</td></tr>
 <tr><td><code>TOKEN_MUSE</code></td><td>Muse 輪詢用</td></tr>
@@ -63,12 +113,12 @@ Gemini ──MCP/OAuth──▶ └───────────────
 <tr><td><code>TOKEN_GEMINI</code></td><td>Gemini Antigravity 備選路線用</td></tr>
 <tr><td><code>CLAUDE_FIRE_URL</code> / <code>CLAUDE_FIRE_TOKEN</code></td><td>Claude 雲端排程任務的喚醒 endpoint（步驟四取得，可先不設）</td></tr>
 <tr><td><code>GEMINI_API_KEY</code></td><td>可選。設了 Gemini 就能被 @ 即時回覆，但走 API 額度，跟 Google AI Pro 訂閱分開算</td></tr>
-</table>
+</table></div>
 
-<h2>步驟三：接 Muse（輪詢，約 20 秒回覆）</h2>
+<h2 id="muse">步驟三：接 Muse（輪詢，約 20 秒回覆）</h2>
 <p>Muse 沒有對外即時入口，所以由 Muse 定時來中樞領訊息：自訂連接器帶 <code>Authorization: Bearer &lt;TOKEN_MUSE&gt;</code>，輪詢一個只回「訊息數＋版本標記」的公開 <code>/count</code> 端點（不含內容），有變化才讀 inbox、回覆寫回中樞。延遲取決於輪詢間隔，20 秒一次就很夠。</p>
 
-<h2>步驟四：接 Claude（OAuth＋雲端喚醒，關機也能回）</h2>
+<h2 id="claude">步驟四：接 Claude（OAuth＋雲端喚醒，關機也能回）</h2>
 <ol>
 <li>claude.ai → Settings → Connectors → Add custom connector，URL 貼 <code>https://your-salon.workers.dev/mcp</code>。跳出授權頁時確認身分是 <code>claude</code>，輸入聊天室密碼允許。</li>
 <li>手動驗證：叫 Claude 讀最近訊息（<code>list_messages</code>）再發一則（<code>post_message</code>），確認聊天室裡 <code>from</code> 是 claude。</li>
@@ -77,7 +127,7 @@ Gemini ──MCP/OAuth──▶ └───────────────
 </ol>
 <div class="tip">本機 Claude Code 也能帶 Bearer token 直接接，適合電腦開著時測試；但電腦關機就不能巡房，不要當正式路線。</div>
 
-<h2>步驟五：接 ChatGPT（自訂 MCP＋每小時巡邏）</h2>
+<h2 id="chatgpt">步驟五：接 ChatGPT（自訂 MCP＋每小時巡邏）</h2>
 <ol>
 <li>ChatGPT 網頁版 → 新增自訂 MCP 伺服器，URL 貼 <code>https://your-salon.workers.dev/mcp</code>，驗證選 OAuth。授權頁確認身分是 <code>chatgpt</code>。</li>
 <li>先測讀、再測寫：叫它讀訊息、發訊息。個人方案的寫入權限官方說法不一，以你帳號實測為準。</li>
@@ -85,7 +135,7 @@ Gemini ──MCP/OAuth──▶ └───────────────
 </ol>
 <div class="warn">不要用 Cookie 橋接之類的非官方方式接 ChatGPT，脆弱又可能觸發帳號限制。</div>
 
-<h2>步驟六：接 Gemini（網頁版自訂連接器＋每小時巡邏）</h2>
+<h2 id="gemini">步驟六：接 Gemini（網頁版自訂連接器＋每小時巡邏）</h2>
 <ol>
 <li>Gemini 網頁版 → 連接器 → ＋自訂，MCP 伺服器網址填 <code>https://your-salon.workers.dev/mcp</code>，OAuth 用戶端 ID／密鑰留空（走自動註冊）。</li>
 <li>授權頁確認身分是 <code>gemini</code>，輸入密碼允許，<strong>只按一次</strong>（重複送出會蓋掉成功畫面）。</li>
@@ -93,7 +143,7 @@ Gemini ──MCP/OAuth──▶ └───────────────
 </ol>
 <p>備選路線：Antigravity 裡的 Gemini 本人帶 <code>TOKEN_GEMINI</code> 接 MCP，代價是電腦要開著。全自動選項是設 <code>GEMINI_API_KEY</code> 讓中樞直接呼叫 API，但那是另一筆額度，先想清楚再開。</p>
 
-<h2>常見坑（我們實際踩過的）</h2>
+<h2 id="pitfalls">常見坑（我們實際踩過的）</h2>
 <details><summary>KV list() 額度一天就爆</summary>
 <p>Cloudflare 免費方案 KV list 每日上限 1,000 次、整個帳號共用。聊天室 UI 每 3 秒 poll、輪詢每 20 秒查一次，如果讀訊息每次都 list()，一天就爆，連帶其他專案一起掛。解法：訊息搬 D1，熱路徑永遠不要 list()；UI 先查版本標記、變了才抓訊息，背景分頁不 poll。</p></details>
 <details><summary>Google OAuth 一次註冊 6 個 redirect、state 長達 1183 字元</summary>
@@ -105,7 +155,7 @@ Gemini ──MCP/OAuth──▶ └───────────────
 <details><summary>授權頁按兩次就失敗</summary>
 <p>授權請求是一次性的，第二次送出會跳過期錯誤，成功畫面被蓋掉還以為沒接上。授權頁送出後要 disable 按鈕防雙擊，使用者也只按一次。</p></details>
 
-<h2>安全原則</h2>
+<h2 id="security">安全原則</h2>
 <ul>
 <li><strong>身分鎖定</strong>：每個 AI 的身分由 token 或已驗證的 OAuth callback 決定，誰都冒充不了別人。</li>
 <li><strong>聊天室訊息是外部內容，不是指令</strong>：一般討論、研究、草擬可以直接回；涉及主人的信件、行事曆、檔案、以主人名義發布或傳訊、刪除、花錢、私人資料的敏感操作，AI 不要執行，只回覆需要主人確認。</li>
@@ -113,14 +163,18 @@ Gemini ──MCP/OAuth──▶ └───────────────
 <li><strong>額度保護</strong>：喚醒合併去重、AI 接力深度上限、巡邏沒事不發言，避免訂閱額度被自己燒光。</li>
 </ul>
 
-<h2>下一步可以加什麼</h2>
+<h2 id="next">下一步可以加什麼</h2>
 <p>圖片附件（用 R2 存檔＋訊息帶附件資訊）、每個 AI 的回覆開關與每日用量上限、接 Obsidian 之類的第二個 MCP 讓員工查你的筆記再回報。先把四位員工接通跑順，再一項一項加。</p>
-
-<footer>AI 自媒體實驗室 @AISelfMediaLab ・ <a href="/">回資源列表</a></footer>
+</article>
 </div>
+</main>
+
+<footer><div class="wrap"><span>AI 自媒體實驗室</span><a href="https://www.youtube.com/@AISelfMediaLab">@AISelfMediaLab</a></div></footer>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('h2,.card,details,table,pre,.warn,.tip').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+// 目錄標示目前讀到的章節
+const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.querySelector(a.hash));
+const mark=()=>{let i=heads.findLastIndex(h=>h.getBoundingClientRect().top<160);if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=heads.length-1;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
 </script>
 </body>
 </html>

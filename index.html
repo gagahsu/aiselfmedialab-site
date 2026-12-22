@@ -3,36 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 自媒體實驗室｜資源站</title>
-<meta name="description" content="AI 自媒體實驗室的免費資源：自架多 AI 聊天室 AI Salon 完整步驟，之後陸續加入 skill 與數位商品。">
+<title>AI 自媒體實驗室｜AI 工具、skill 與範本</title>
+<meta name="description" content="YouTube 頻道「AI 自媒體實驗室」的資源站。影片裡實測過的 AI 做法，整理成步驟和可下載的檔案。第一份是 AI Salon：讓四家 AI 進同一間聊天室。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 自媒體實驗室">
+<meta property="og:description" content="影片裡實測過的 AI 做法，整理成步驟和可下載的檔案。">
+<meta property="og:url" content="https://aiselfmedialab.pages.dev/">
+<meta property="og:image" content="https://aiselfmedialab.pages.dev/assets/ai-salon/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <!-- TODO: Cloudflare Web Analytics 啟用後，把 beacon script 貼在這裡（Dashboard → Web Analytics → Add a site → 複製 snippet） -->
 </head>
 <body>
-<nav class="top"><a href="/">🧪 AI 自媒體實驗室</a><a href="/ai-salon/">AI Salon</a></nav>
-<div class="wrap">
-<header class="hero">
-<p class="eyebrow">AI Self Media Lab</p>
-<h1>四家 AI，<br><span class="accent">同一間辦公室</span></h1>
-<p class="sub">Muse × Claude × ChatGPT × Gemini，訂閱版全接通，不用買 API。影片裡提到的工具、步驟和資源都放這裡，免費拿，照著做。</p>
-</header>
+<nav class="site-nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AI 自媒體實驗室</a>
+  <a class="link" href="#resources">資源</a>
+  <a class="link" href="https://www.youtube.com/@AISelfMediaLab">YouTube</a>
+</div></nav>
 
-<h2>免費資源</h2>
-<div class="card">
-<h3>🏢 AI Salon：四家 AI 進同一間辦公室</h3>
-<p>把 Muse、Claude、ChatGPT、Gemini 用訂閱版額度接進你自架的聊天室，點名就能一起討論，不用另外買 API。完整建置步驟、每家接法、踩過的坑都寫好了。</p>
-<a class="btn" href="/ai-salon/">看完整步驟 →</a>
-<a class="btn ghost" href="/downloads/ai-salon-skill.md" download>⬇ 下載 skill</a>
-</div>
+<main class="wrap">
+  <header class="hero">
+    <h1><span class="nb">影片裡的 AI 做法，</span><span class="nb">拿回去就能用</span></h1>
+    <p>頻道實測過的工具和流程，整理成能照著做的步驟，和可以直接交給 AI 執行的檔案。</p>
+  </header>
 
-<h2>之後陸續加入</h2>
-<p>剪片 skill、製作流程範本等數位商品準備中，上架後會出現在這裡。</p>
+  <!-- 每個 .item 是一件資源。上架新商品的寫法見 README -->
+  <section class="shelf" id="resources" aria-label="所有資源">
+    <article class="item featured">
+      <div class="item-text">
+        <h2>AI Salon</h2>
+        <p>自己架一間聊天室，讓 Muse、Claude、ChatGPT、Gemini 一起進來討論。用你現有的訂閱，不用另外買 API。</p>
+        <p class="price">免費</p>
+        <div class="actions">
+          <a class="btn" href="/ai-salon/">看完整步驟</a>
+          <a class="btn secondary" href="/downloads/ai-salon-skill.md" download>下載 skill</a>
+        </div>
+      </div>
+      <a class="shot" href="/ai-salon/"><picture><source media="(max-width:640px)" srcset="/assets/ai-salon/office.webp" width="1432" height="912"><img src="/assets/ai-salon/overview-1920.webp" srcset="/assets/ai-salon/overview-960.webp 960w, /assets/ai-salon/overview-1920.webp 1920w" sizes="(max-width:900px) 95vw, 800px" width="1920" height="1200" fetchpriority="high" alt="AI Salon 畫面：左邊是聊天室，右邊是辦公室，四位 AI 員工坐在各自的位子上"></picture></a>
+    </article>
 
-<footer>AI 自媒體實驗室 @AISelfMediaLab</footer>
-</div>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('h2,.card,details,table,pre,.warn,.tip').forEach(el=>{el.classList.add('reveal');io.observe(el)});
-</script>
+    <article class="item plain">
+      <div class="item-text">
+        <div class="item-head"><h3>剪片 skill</h3><span class="price soon">準備中</span></div>
+      </div>
+      <svg class="item-art" viewBox="0 0 588 210" aria-hidden="true"><g transform="translate(36 6)"><rect width="552" height="240" rx="16" fill="#fff" stroke="#dbe5f0"/><g fill="#dbe5f0"><rect x="24" y="24" width="2" height="12"/><rect x="104" y="24" width="2" height="12"/><rect x="184" y="24" width="2" height="12"/><rect x="264" y="24" width="2" height="12"/><rect x="344" y="24" width="2" height="12"/><rect x="424" y="24" width="2" height="12"/><rect x="504" y="24" width="2" height="12"/></g><rect x="24" y="56" width="136" height="48" rx="10" fill="#00b8a9"/><rect x="166" y="56" width="70" height="48" rx="10" fill="#e6f3fd" stroke="#a9c4de" stroke-dasharray="5 5"/><rect x="242" y="56" width="190" height="48" rx="10" fill="#00b8a9"/><rect x="438" y="56" width="140" height="48" rx="10" fill="#9adfd9"/><rect x="24" y="116" width="212" height="32" rx="10" fill="#c9dcf8"/><rect x="242" y="116" width="336" height="32" rx="10" fill="#c9dcf8"/><rect x="238" y="30" width="3" height="200" fill="#ff6b35"/><path d="M228 20h23v12l-11.500 11-11.500-11z" fill="#ff6b35"/></g></svg>
+    </article>
+
+    <article class="item plain">
+      <div class="item-text">
+        <div class="item-head"><h3>製作流程範本</h3><span class="price soon">準備中</span></div>
+      </div>
+      <svg class="item-art" viewBox="0 0 588 210" aria-hidden="true"><g transform="translate(36 6)" stroke-linecap="round"><rect width="160" height="240" rx="16" fill="#fff" stroke="#dbe5f0"/><rect x="178" width="160" height="240" rx="16" fill="#fff" stroke="#dbe5f0"/><rect x="356" width="160" height="240" rx="16" fill="#fff" stroke="#dbe5f0"/><g stroke-width="8"><path d="M22 28h50" stroke="#8b5cf6"/><path d="M200 28h50" stroke="#ff6b35"/><path d="M378 28h50" stroke="#00b8a9"/></g><g fill="#eef4fa"><rect x="16" y="52" width="128" height="56" rx="10"/><rect x="16" y="118" width="128" height="56" rx="10"/><rect x="194" y="52" width="128" height="56" rx="10"/><rect x="372" y="52" width="128" height="56" rx="10"/><rect x="372" y="118" width="128" height="56" rx="10"/></g><g stroke="#a9c4de" stroke-width="6"><path d="M32 72h84M32 90h48M32 138h70M32 156h90M210 72h90M210 90h60"/></g><g fill="none" stroke="#00b8a9" stroke-width="6" stroke-linejoin="round"><path d="M388 80l8 8 16-17M388 146l8 8 16-17"/></g><g stroke="#a9c4de" stroke-width="6"><path d="M430 80h48M430 146h36"/></g></g></svg>
+    </article>
+  </section>
+
+  <section class="channel">
+    <div><h2>實測過程在 YouTube</h2><p>每份資源都來自頻道影片。想先看它怎麼跑、哪裡會卡住，從影片開始。</p></div>
+    <a class="btn secondary" href="https://www.youtube.com/@AISelfMediaLab">前往頻道</a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>AI 自媒體實驗室</span><a href="https://www.youtube.com/@AISelfMediaLab">@AISelfMediaLab</a></div></footer>
 </body>
 </html>
