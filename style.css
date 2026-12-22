@@ -27,13 +27,14 @@ a{color:var(--teal);text-underline-offset:3px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);font-weight:800;text-decoration:none;white-space:nowrap}
 .brand img{width:34px;height:34px}
 .site-nav .link{color:var(--ink);font-size:.9688rem;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap}
-.site-nav .link:hover{background:var(--sky)}
+.site-nav .link:hover{background:var(--sky);color:var(--teal)}
+.social-link svg{display:none}
 
 /* 按鈕、價格 */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:1.5px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;font-weight:700;line-height:1.3;text-decoration:none;transition:background .15s,color .15s}
 .btn:hover{background:#24376f}
 .btn.secondary{background:transparent;color:var(--ink)}
-.btn.secondary:hover{background:#fff}
+.btn.secondary:hover{background:var(--ink);color:#fff}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .price{color:var(--ink);font-weight:800;font-size:1.0625rem}
 .price.soon{color:var(--muted);font-weight:600}
@@ -58,6 +59,7 @@ a{color:var(--teal);text-underline-offset:3px}
 footer{margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:28px}
 footer a{color:inherit}
+footer a:hover{color:var(--teal)}
 .social{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 /* 商品頁 */
@@ -66,7 +68,6 @@ footer a{color:inherit}
 .product-info h1{font-size:clamp(2.125rem,4vw,3rem)}
 .product-info .price{font-size:1.5rem}
 .product-info .btn{width:100%}
-.product-info .btn.secondary:hover{background:var(--sky)}
 .stage{background:var(--sky);border-radius:var(--radius);padding:clamp(12px,2.4vw,32px)}
 .stage img{border-radius:12px;border:1px solid #c9dcee;width:100%}
 .facts{margin:6px 0 0;border-top:1px solid var(--line);font-size:.9688rem;line-height:1.6}
@@ -136,10 +137,15 @@ details p{padding-bottom:20px}
   body{font-size:1rem}
   .shelf,.gallery{grid-template-columns:minmax(0,1fr)}
   .featured .btn{flex:1 1 100%}
+  .site-nav .wrap{gap:0}
   .site-nav .link{padding-inline:8px}
+  /* 手機寬度放不下文字，社群連結改用圖示，文字留給螢幕報讀 */
+  .social-link svg{display:block}
+  .social-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .gallery .stage.fill{height:auto}
   .arch{grid-template-columns:1fr}
   .arch li::after{display:none}
   .arch ul{border-left:2px solid #a9c4de;margin-left:12px;padding:0 0 20px 16px}
 }
+@media(max-width:350px){.site-nav .link:not(.social-link){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
