@@ -48,3 +48,9 @@ merge 到 `main` 後由 GitHub Actions（`.github/workflows/deploy.yml`）上傳
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | 只給「Account → Cloudflare Pages → Edit」權限的 token |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 帳號 ID |
+
+## 人流統計
+
+用 Cloudflare Web Analytics（免費、不用 cookie）。在 Workers & Pages → `aiselfmedialab` → Metrics 啟用，追蹤碼會在下一次部署時自動加進每一頁，**不要再手動貼 beacon script**。
+
+數據在 Cloudflare 的 Web Analytics 頁：瀏覽量、訪客、來源網站、熱門頁面、國家與裝置。它不統計檔案下載次數，用廣告阻擋器的訪客也不會被算到。
