@@ -12,6 +12,8 @@ YouTube 頻道「AI 自媒體實驗室」的免費資源站：把影片裡實測
 - `style.css` — 全站樣式，顏色變數在最上面
 - `ai-salon/index.html` — AI Salon 商品頁＋步驟
 - `downloads/` — 可下載的 skill 檔案
+- `functions/downloads/` — 下載計數（Pages Function）
+- `test/` — 計數的測試，`node --test test/*.test.mjs`
 - `assets/` — logo、字型（Figtree，OFL 授權）、截圖
 
 ## 視覺原則
@@ -53,4 +55,16 @@ merge 到 `main` 後由 GitHub Actions（`.github/workflows/deploy.yml`）上傳
 
 用 Cloudflare Web Analytics（免費、不用 cookie）。在 Workers & Pages → `aiselfmedialab` → Metrics 啟用，追蹤碼會在下一次部署時自動加進每一頁，**不要再手動貼 beacon script**。
 
-數據在 Cloudflare 的 Web Analytics 頁：瀏覽量、訪客、來源網站、熱門頁面、國家與裝置。它不統計檔案下載次數，用廣告阻擋器的訪客也不會被算到。
+數據在 Cloudflare 的 Web Analytics 頁：瀏覽量、訪客、來源網站、熱門頁面、國家與裝置。下載次數另外計算，見下一節。用廣告阻擋器的訪客也不會被算到。
+
+## 下載計數
+
+`/downloads/` 底下每個檔案的每日下載次數（台灣時間）存在 D1，新檔案放進去就會自動計數。只記日期、檔名、次數，不記訪客資料；同一人下載兩次算兩次，已知爬蟲不算。計數壞掉不影響下載。
+
+設定（一次）：在 Cloudflare 建 D1 資料庫 `aiselfmedialab`，再到 Pages 專案 → Settings → Bindings 新增 D1 binding，變數名 `DB`，重新部署。資料表會在第一次下載時自動建立。
+
+看數字：Cloudflare → D1 → `aiselfmedialab` → `downloads` 資料表。看總數在 Console 執行：
+
+```sql
+SELECT file, SUM(count) AS total FROM downloads GROUP BY file ORDER BY total DESC;
+```
