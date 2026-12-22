@@ -40,4 +40,11 @@ YouTube 頻道「AI 自媒體實驗室」的免費資源站：把影片裡實測
 
 ## 部署
 
-靜態站，部署在 Cloudflare Pages：把本 repo 連到 Pages 專案即可自動部署，或直接上傳本目錄檔案。無建置步驟，純 HTML/CSS。
+merge 到 `main` 後由 GitHub Actions（`.github/workflows/deploy.yml`）上傳到 Cloudflare Pages 專案 `aiselfmedialab`，再確認正式站已更新。無建置步驟，純 HTML/CSS。也可以在 Actions 頁手動執行 Deploy。
+
+需要兩個 repository secrets（Settings → Secrets and variables → Actions）：
+
+| 名稱 | 內容 |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | 只給「Account → Cloudflare Pages → Edit」權限的 token |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 帳號 ID |
