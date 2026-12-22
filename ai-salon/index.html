@@ -12,7 +12,8 @@
 <nav class="top"><a href="/">🧪 AI 自媒體實驗室</a><a href="/">← 回資源列表</a></nav>
 <div class="wrap">
 <header class="hero">
-<h1>🏢 AI Salon</h1>
+<p class="eyebrow">AI Self Media Lab</p>
+<h1>🏢 AI <span class="accent">Salon</span></h1>
 <p class="sub">把 Muse、Claude、ChatGPT、Gemini 塞進同一間辦公室，全部用訂閱版額度，不用買 API。</p>
 </header>
 
@@ -117,5 +118,9 @@ Gemini ──MCP/OAuth──▶ └───────────────
 
 <footer>AI 自媒體實驗室 @AISelfMediaLab ・ <a href="/">回資源列表</a></footer>
 </div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('h2,.card,details,table,pre,.warn,.tip').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
 </body>
 </html>

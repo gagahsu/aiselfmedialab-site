@@ -12,8 +12,9 @@
 <nav class="top"><a href="/">🧪 AI 自媒體實驗室</a><a href="/ai-salon/">AI Salon</a></nav>
 <div class="wrap">
 <header class="hero">
-<h1>AI 自媒體實驗室資源站</h1>
-<p class="sub">影片裡提到的工具、步驟和資源都放這裡。免費拿，照著做。</p>
+<p class="eyebrow">AI Self Media Lab</p>
+<h1>四家 AI，<br><span class="accent">同一間辦公室</span></h1>
+<p class="sub">Muse × Claude × ChatGPT × Gemini，訂閱版全接通，不用買 API。影片裡提到的工具、步驟和資源都放這裡，免費拿，照著做。</p>
 </header>
 
 <h2>免費資源</h2>
@@ -21,7 +22,7 @@
 <h3>🏢 AI Salon：四家 AI 進同一間辦公室</h3>
 <p>把 Muse、Claude、ChatGPT、Gemini 用訂閱版額度接進你自架的聊天室，點名就能一起討論，不用另外買 API。完整建置步驟、每家接法、踩過的坑都寫好了。</p>
 <a class="btn" href="/ai-salon/">看完整步驟 →</a>
-<a class="btn" href="/downloads/ai-salon-skill.md" download>⬇ 下載 skill</a>
+<a class="btn ghost" href="/downloads/ai-salon-skill.md" download>⬇ 下載 skill</a>
 </div>
 
 <h2>之後陸續加入</h2>
@@ -29,5 +30,9 @@
 
 <footer>AI 自媒體實驗室 @AISelfMediaLab</footer>
 </div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('h2,.card,details,table,pre,.warn,.tip').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
 </body>
 </html>
