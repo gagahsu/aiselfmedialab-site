@@ -31,12 +31,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # 只上傳網站檔案：README 和 . 開頭的檔案不上線
+      - run: node --test test/*.test.mjs
+      # 只上傳網站檔案。functions/ 由 wrangler 從 repo 根目錄另外打包，不能當成靜態檔公開
       - name: Collect site files
         run: |
           mkdir "$RUNNER_TEMP/site"
           cp -R ./* "$RUNNER_TEMP/site/"
-          rm "$RUNNER_TEMP/site/README.md"
+          rm -r "$RUNNER_TEMP/site/README.md" "$RUNNER_TEMP/site/functions" "$RUNNER_TEMP/site/test"
           echo "$GITHUB_SHA" > "$RUNNER_TEMP/site/version.txt"
       - name: Deploy to Cloudflare Pages
         run: npx --yes wrangler@4.176.2 pages deploy "$RUNNER_TEMP/site" --project-name=aiselfmedialab --branch=main
