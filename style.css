@@ -91,6 +91,19 @@ figcaption strong{display:block;font-size:1.0625rem}
 .gallery .stage.fill{padding:0}
 .gallery .stage.fill img{height:100%;max-width:none;object-fit:cover;object-position:100% 0;border:0;border-radius:0}
 
+/* 教學頁 */
+.article-head{padding-top:clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:16px;max-width:820px}
+.article-head h1{font-size:clamp(2rem,4vw,3rem)}
+.article-head .lead{font-size:1.125rem}
+.article-head+.guide{margin-top:clamp(36px,4vw,56px)}
+.prose pre{margin-bottom:0;padding:18px 20px;overflow-x:auto;background:#f5f8fb;border:1px solid var(--line);border-radius:14px}
+.prose li pre{margin-top:12px}
+pre code{background:none;padding:0;border-radius:0;font-size:.875rem;line-height:1.7;overflow-wrap:normal}
+.tutorials{margin-top:clamp(56px,7vw,88px);scroll-margin-top:88px}
+.tutorials ul{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.tutorials li{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tutorials a{font-weight:700}
+
 /* 步驟內文 */
 .guide{margin-top:clamp(64px,8vw,104px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line);display:grid;grid-template-columns:220px minmax(0,760px);gap:clamp(32px,6vw,88px)}
 .toc{position:sticky;top:96px;align-self:start;font-size:.9375rem;line-height:1.5}
@@ -152,7 +165,7 @@ details p{padding-bottom:20px}
   .social-link svg{display:block}
   .social-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .gallery .stage.fill{height:auto}
-  .demo{grid-template-columns:minmax(0,1fr)}
+  .demo,.tutorials li{grid-template-columns:minmax(0,1fr)}
   .arch{grid-template-columns:1fr}
   .arch li::after{display:none}
   .arch ul{border-left:2px solid #a9c4de;margin-left:12px;padding:0 0 20px 16px}
