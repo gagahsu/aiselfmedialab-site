@@ -66,6 +66,9 @@ footer a:hover{color:var(--teal)}
 .product{padding-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:7fr 4fr;gap:clamp(28px,4vw,56px);align-items:start}
 .product-info{display:flex;flex-direction:column;gap:18px}
 .product-info h1{font-size:clamp(2.125rem,4vw,3rem)}
+.product-info h1.long{font-size:clamp(1.75rem,2.7vw,2.25rem);line-height:1.3}
+.eyebrow{color:var(--teal);font-weight:700}
+.byline{color:var(--muted);font-size:.9375rem}
 .product-info .price{font-size:1.5rem}
 .product-info .btn{width:100%}
 .stage{background:var(--sky);border-radius:var(--radius);padding:clamp(12px,2.4vw,32px)}
@@ -74,6 +77,10 @@ footer a:hover{color:var(--teal)}
 .facts div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0;color:var(--ink)}
+.demo{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;font-size:.9375rem;line-height:1.75}
+.demo>div{background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.demo th,.demo td{padding:8px 10px;font-size:.875rem}
+.missing{padding-block:clamp(64px,10vw,128px);display:flex;flex-direction:column;gap:20px}
 figure{margin:0}
 figcaption,.note{color:var(--muted);font-size:.9375rem;line-height:1.65}
 figcaption{margin-top:14px}
@@ -97,6 +104,8 @@ figcaption strong{display:block;font-size:1.0625rem}
 .prose ul,.prose ol{padding-left:1.4em;margin-bottom:0}
 .prose li+li{margin-top:12px}
 .prose li::marker{color:var(--teal);font-weight:700}
+.prose>h3{margin-top:36px}
+.prose blockquote{margin-inline:0;margin-bottom:0;background:#f5f8fb;border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--ink)}
 code{background:#edf3f9;color:var(--ink);padding:2px 6px;border-radius:6px;font:500 .875em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .table{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:.9688rem;line-height:1.6}
@@ -143,6 +152,7 @@ details p{padding-bottom:20px}
   .social-link svg{display:block}
   .social-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .gallery .stage.fill{height:auto}
+  .demo{grid-template-columns:minmax(0,1fr)}
   .arch{grid-template-columns:1fr}
   .arch li::after{display:none}
   .arch ul{border-left:2px solid #a9c4de;margin-left:12px;padding:0 0 20px 16px}
