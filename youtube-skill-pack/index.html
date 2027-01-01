@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 腳本、標題、留存分析的 Claude Skills｜YouTube 頻道經營 Skill 包</title>
+<meta name="description" content="給台灣創作者的 13 個繁體中文 Claude Skills：選題、腳本、標題縮圖、粗剪清單、章節、Shorts、留存分析、業配回信。先看實際輸出再決定，US$9。">
+<link rel="canonical" href="https://aiselfmedialab.pages.dev/youtube-skill-pack/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube 頻道經營 Skill 包：13 個繁中 Claude Skills">
+<meta property="og:description" content="選題、腳本、標題縮圖、粗剪清單、留存分析。先看實際輸出。">
+<meta property="og:url" content="https://aiselfmedialab.pages.dev/youtube-skill-pack/">
+<meta property="og:image" content="https://aiselfmedialab.pages.dev/assets/youtube-skill-pack/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://aiselfmedialab.pages.dev/#org",
+   "name": "AI 自媒體實驗室",
+   "url": "https://aiselfmedialab.pages.dev/",
+   "logo": "https://aiselfmedialab.pages.dev/assets/logo.svg",
+   "sameAs": [
+    "https://www.youtube.com/@AISelfMediaLab",
+    "https://www.instagram.com/aiselfmedialab/",
+    "https://www.threads.com/@aiselfmedialab"
+   ]
+  },
+  {
+   "@type": "Product",
+   "name": "YouTube 頻道經營 Skill 包（繁中版）",
+   "description": "13 個給 YouTube 創作者用的繁體中文 Claude Skills。",
+   "image": "https://aiselfmedialab.pages.dev/assets/youtube-skill-pack/og.png",
+   "url": "https://aiselfmedialab.pages.dev/youtube-skill-pack/",
+   "brand": {
+    "@id": "https://aiselfmedialab.pages.dev/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "9",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://jiahunghsu.gumroad.com/l/yt-skill-pack-tw"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AI 自媒體實驗室",
+     "item": "https://aiselfmedialab.pages.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "YouTube 頻道經營 Skill 包（繁中版）",
+     "item": "https://aiselfmedialab.pages.dev/youtube-skill-pack/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AI 自媒體實驗室</a>
+  <a class="link" href="/#resources">資源</a>
+  <a class="link social-link" href="https://www.youtube.com/@AISelfMediaLab"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+  <a class="link social-link" href="https://www.instagram.com/aiselfmedialab/"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></a>
+  <a class="link social-link" href="https://www.threads.com/@aiselfmedialab"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><span>Threads</span></a>
+</div></nav>
+<main class="wrap">
+<section class="product">
+  <figure>
+    <div class="stage demo">
+      <div><strong>原本想的標題</strong><p>【租屋族必看】超強電鍋料理大公開！！三層一次煮完三天份晚餐的視頻教學心得分享</p><strong>改過之後</strong><p>電鍋料理三層一次煮，一個人三天晚餐只花210元</p></div>
+      <div><strong>檢查程式抓到的問題</strong>
+        <div class="table"><table><tr><th>項目</th><th>結果</th></tr><tr><td>長度</td><td>約 38 個全形字，手機上可能被截斷</td></tr><tr><td>空泛詞</td><td>必看、超強、大公開、心得分享</td></tr><tr><td>用語</td><td>「視頻」建議改「影片」</td></tr><tr><td>開頭</td><td>括號佔掉最前面的位置</td></tr></table></div>
+      </div>
+    </div>
+    <figcaption>左邊是示範標題，右邊整理自檢查程式的實際輸出。</figcaption>
+  </figure>
+  <div class="product-info">
+    <p class="eyebrow">YouTube 頻道經營 Skill 包（繁中版）</p>
+    <h1 class="long"><span class="nb">從選題、腳本到</span><span class="nb">留存分析，13 個</span><span class="nb">YouTube 用的</span> <span class="nb">Claude Skills</span></h1>
+    <p>給自己企劃、拍攝、剪輯的台灣創作者。裝進 Claude 之後，用中文說要做什麼就行，不用自己想提示詞。</p>
+    <p class="price">US$9</p>
+    <a class="btn" href="https://jiahunghsu.gumroad.com/l/yt-skill-pack-tw">到 Gumroad 購買</a>
+    <a class="btn secondary" href="#example">先看實際輸出</a>
+    <p class="note">Gumroad 可能改用台幣顯示，以結帳頁金額為準。數位商品，下載後無法退貨。</p>
+    <dl class="facts">
+      <div><dt>檔案</dt><dd>ZIP，內含 13 個 Skills、安裝說明、範例輸出和練習素材</dd></div>
+      <div><dt>需要準備</dt><dd>Claude 帳號，免費方案也能用 Skills，但用量較少</dd></div>
+      <div><dt>可以用在</dt><dd>自己的頻道和客戶的案子，不能轉售或分享檔案</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="guide">
+<nav class="toc" aria-label="頁面目錄"><ol>
+<li><a href="#example">看實際輸出</a></li>
+<li><a href="#skills">13 個 Skills</a></li>
+<li><a href="#try">免費試一句</a></li>
+<li><a href="#files">你會拿到什麼</a></li>
+<li><a href="#install">怎麼安裝</a></li>
+<li><a href="#notfor">哪些人先別買</a></li>
+</ol></nav>
+<article class="prose">
+<h2 id="example">觀眾在哪裡離開，對回你那時講的話</h2>
+<p>從 YouTube 後台抄 15 到 30 個續看率的點，連同字幕交給 Claude。它先用程式算出哪一段掉得比平常快，再對照你當時講了什麼。</p>
+<div class="table"><table>
+<tr><th>時間</th><th>掉多少</th><th>那時在講</th></tr>
+<tr><td>1:56–2:54</td><td>15.8 個百分點（平常同樣長度約 2.9）</td><td>介紹廚房，還有電鍋是搬家時媽媽給的</td></tr>
+<tr><td>7:05–7:34</td><td>11.1 個百分點（平常同樣長度約 1.4）</td><td>預告下一集</td></tr>
+</table></div>
+<p>它給的建議是：觀眾在等青菜什麼時候放，你卻開始講電鍋的來歷。下一支片只改這件事，正在講步驟時不插背景故事。</p>
+<p>頻道和數據都是示範資料，掉幅是用包裝內的程式實際算出來的。素材檔會一起附上，你可以自己重跑。</p>
+
+<h2 id="skills">13 個 Skills</h2>
+<div class="table"><table>
+<tr><th>Skill</th><th>能做什麼</th></tr>
+<tr><td>頻道設定</td><td>記下你的口吻和不用的詞，之後寫稿都照這份來</td></tr>
+<tr><td>選題</td><td>找出表現贏過該頻道平常水準的影片，拆出能用的結構</td></tr>
+<tr><td>排程</td><td>依你每週真正有的時數排進度</td></tr>
+<tr><td>腳本</td><td>先給三種開場讓你選，再寫能直接唸的全稿，估好秒數</td></tr>
+<tr><td>標題縮圖</td><td>抓出太長、跟縮圖重複、太空泛的標題</td></tr>
+<tr><td>粗剪清單</td><td>從字幕找停頓、贅字、重講，附時間碼</td></tr>
+<tr><td>資訊欄</td><td>寫好影片說明和標籤</td></tr>
+<tr><td>章節</td><td>切好章節，並檢查是否符合 YouTube 的格式規則</td></tr>
+<tr><td>Shorts</td><td>從長片挑能單獨成立的段落，或從零寫一支</td></tr>
+<tr><td>留存分析</td><td>把觀眾離開的時間點對回字幕</td></tr>
+<tr><td>留言</td><td>先分出該回的，再照你的口吻擬稿</td></tr>
+<tr><td>頻道健檢</td><td>找出現在最卡的一件事</td></tr>
+<tr><td>業配</td><td>檢查 brief、寫揭露，擬報價和婉拒信</td></tr>
+</table></div>
+
+<h2 id="try">先免費試一句</h2>
+<p>這句是為這一頁另外寫的示範，不用安裝，貼給你平常用的 AI 就能試。</p>
+<blockquote>我的影片在講【內容】，觀眾看完會得到【具體結果】。目前標題是【標題】，縮圖上的字是【文字】。請檢查：標題超過 28 個中文字嗎？哪些詞換到別的影片也能用？標題和縮圖有沒有講同一件事？指出問題後，給我三個角度不同的標題，每個都註明影片哪一段會兌現。不要用「必看」「震驚」這類詞。</blockquote>
+<p>Skill 包多做的事，是先用程式算字數、秒數和時間碼，再讓 Claude 判斷，也會記得你的頻道口吻。</p>
+
+<h2 id="files">你會拿到什麼</h2>
+<ul>
+<li>13 個 Skills，一個 zip 就能整包上傳，也附單支版本</li>
+<li>6 種檢查程式，算字數、秒數、時間碼和留存</li>
+<li>16 種開場寫法，附台灣情境的例句</li>
+<li>安裝說明、12 段範例輸出，還有可以重跑的素材檔</li>
+</ul>
+
+<h2 id="install">怎麼安裝</h2>
+<ol>
+<li>在 Claude 的設定裡打開「Code execution and file creation」。有些畫面叫「Create and edit files」。</li>
+<li>點側邊欄的 Plugins，按 Add，選 Upload plugin，上傳包裝裡的 <code>ytw-plugin.zip</code>。</li>
+<li>開新對話，說「第一次用這套 skill，幫我設定頻道」。</li>
+</ol>
+<p>步驟依 <a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Claude 官方說明</a>整理，畫面改版時名稱可能不同。公司或學校帳號可能要請管理員開放。</p>
+
+<h2 id="notfor">哪些人先別買</h2>
+<ul>
+<li>想要自動剪片、自動上片或自動回留言。這套只產出文字、表格和建議，不會連到你的 YouTube 帳號。</li>
+<li>想要保證流量。這套不保證觀看數、訂閱數或收入。</li>
+<li>不打算用 Claude。費用不含 Claude 訂閱。</li>
+</ul>
+<div class="actions"><a class="btn" href="https://jiahunghsu.gumroad.com/l/yt-skill-pack-tw">到 Gumroad 購買，US$9</a></div>
+<p class="byline">獨立製作的商品，與 YouTube、Google、Anthropic 沒有合作或隸屬關係。</p>
+</article>
+</div>
+</main>
+<footer><div class="wrap"><span>AI 自媒體實驗室</span><nav class="social" aria-label="社群連結"><a href="https://www.youtube.com/@AISelfMediaLab">YouTube</a><a href="https://www.instagram.com/aiselfmedialab/">Instagram</a><a href="https://www.threads.com/@aiselfmedialab">Threads</a></nav></div></footer>
+</body>
+</html>
