@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Skills 怎麼安裝？網頁版上傳 ZIP 步驟與失敗排查</title>
+<meta name="description" content="Claude 網頁版安裝 Skill 的步驟，新舊兩種選單都有。上傳失敗時怎麼檢查 ZIP 結構、檔名和 description，附一個可以拿來測試的範例。">
+<link rel="canonical" href="https://aiselfmedialab.pages.dev/tutorials/install-claude-skills/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Skills 怎麼安裝（網頁版）">
+<meta property="og:description" content="Claude 網頁版安裝 Skill 的步驟，新舊兩種選單都有。上傳失敗時怎麼檢查 ZIP 結構、檔名和 description，附一個可以拿來測試的範例。">
+<meta property="og:url" content="https://aiselfmedialab.pages.dev/tutorials/install-claude-skills/">
+<meta property="og:image" content="https://aiselfmedialab.pages.dev/assets/ai-work-kit/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://aiselfmedialab.pages.dev/#org",
+   "name": "AI 自媒體實驗室",
+   "url": "https://aiselfmedialab.pages.dev/",
+   "logo": "https://aiselfmedialab.pages.dev/assets/logo.svg",
+   "sameAs": [
+    "https://www.youtube.com/@AISelfMediaLab",
+    "https://www.instagram.com/aiselfmedialab/",
+    "https://www.threads.com/@aiselfmedialab"
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "Claude Skills 怎麼安裝（網頁版）",
+   "description": "Claude 網頁版安裝 Skill 的步驟，新舊兩種選單都有。上傳失敗時怎麼檢查 ZIP 結構、檔名和 description，附一個可以拿來測試的範例。",
+   "mainEntityOfPage": "https://aiselfmedialab.pages.dev/tutorials/install-claude-skills/",
+   "image": "https://aiselfmedialab.pages.dev/assets/ai-work-kit/og.png",
+   "datePublished": "2027-01-02",
+   "dateModified": "2027-01-02",
+   "inLanguage": "zh-Hant",
+   "author": {
+    "@id": "https://aiselfmedialab.pages.dev/#org"
+   },
+   "publisher": {
+    "@id": "https://aiselfmedialab.pages.dev/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AI 自媒體實驗室",
+     "item": "https://aiselfmedialab.pages.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Claude Skills 安裝",
+     "item": "https://aiselfmedialab.pages.dev/tutorials/install-claude-skills/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AI 自媒體實驗室</a>
+  <a class="link" href="/#resources">資源</a>
+  <a class="link social-link" href="https://www.youtube.com/@AISelfMediaLab"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+  <a class="link social-link" href="https://www.instagram.com/aiselfmedialab/"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></a>
+  <a class="link social-link" href="https://www.threads.com/@aiselfmedialab"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><span>Threads</span></a>
+</div></nav>
+<main class="wrap">
+<header class="article-head">
+  <p class="eyebrow">教學</p>
+  <h1>Claude Skills <span class="nb">怎麼安裝</span><span class="nb">（網頁版）</span></h1>
+  <p class="lead">打開程式碼執行功能，再把 skill 的 ZIP 傳上去就好，不用終端機。卡住的人多半是選單對不上，或是 ZIP 少包、多包了一層資料夾。</p>
+  <p class="byline"><time datetime="2027-01-02">2027 年 1 月 2 日</time>更新・依官方文件整理，介面步驟沒有逐一實測</p>
+</header>
+
+<div class="guide">
+<nav class="toc" aria-label="頁面目錄"><ol>
+<li><a href="#before">安裝前的設定</a></li>
+<li><a href="#upload">上傳 ZIP</a></li>
+<li><a href="#test">確認有在用</a></li>
+<li><a href="#zip">ZIP 的結構</a></li>
+<li><a href="#errors">上傳失敗</a></li>
+<li><a href="#sample">測試用範例</a></li>
+<li><a href="#trigger">裝好卻不啟動</a></li>
+<li><a href="#safety">先看內容再裝</a></li>
+<li><a href="#manage">更新與移除</a></li>
+<li><a href="#next">寫好的 Skills</a></li>
+</ol></nav>
+<article class="prose">
+<h2 id="before">安裝前先打開一個設定</h2>
+<p>Skills 在 Free、Pro、Max、Ultra、Team、Enterprise 方案都能用，但要先打開程式碼執行功能。這個沒開，Skills 會整個找不到或變成灰色。</p>
+<ol>
+<li>登入 <a href="https://claude.ai">claude.ai</a>，打開 <strong>Settings → Capabilities</strong>。</li>
+<li>打開 <strong>Code execution and file creation</strong>。新版設定裡叫做 <strong>Create and edit files</strong>。</li>
+</ol>
+<p>用公司的 Team 或 Enterprise 帳號，這個開關由管理員設定。請他到 Organization settings → Plugins &amp; skills 的 Policy 分頁打開。</p>
+
+<h2 id="upload">上傳 ZIP：先看你的側邊欄是哪一種</h2>
+<p>Claude 改過選單，網路上很多教學還在寫舊路徑。看側邊欄有沒有「Plugins」就知道你是哪一種：</p>
+<div class="table"><table>
+<tr><th>側邊欄</th><th>怎麼走</th></tr>
+<tr><td>有 Plugins</td><td>Plugins → <strong>Add</strong> → <strong>Upload plugin</strong> → 選你的 ZIP</td></tr>
+<tr><td>還是 Customize</td><td>Customize → Skills → <strong>＋</strong> → <strong>Create skill</strong> → <strong>Upload a skill</strong> → 選你的 ZIP</td></tr>
+</table></div>
+<p>新版按鈕雖然寫 Upload plugin，skill 的 ZIP 也是從這裡傳，<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude 說明中心</a>就是這樣寫的。也可以直接開 <a href="https://claude.ai/plugins">claude.ai/plugins</a>。傳完會出現在 <strong>Your plugins</strong>，把旁邊的開關打開。</p>
+<p>中文介面的按鈕文字可能跟這裡不同，照位置找就好。</p>
+
+<h2 id="test">確認它真的有在用</h2>
+<p>開一個新對話，先點名叫它：「用我的 <em>skill 名稱</em> 做 <em>某件事</em>」。有照流程做，再換成平常的講法試一次，不提名字。兩種都成功才算裝好。</p>
+<p>點名可以、平常講就沒反應，問題多半在 <code>description</code>，看<a href="#trigger">這一段</a>。</p>
+
+<h2 id="zip">ZIP 裡面要長什麼樣子</h2>
+<p>上傳失敗的話，先檢查 ZIP 的結構。打開 ZIP，第一層要是一個資料夾，<code>SKILL.md</code> 在資料夾裡面：</p>
+<pre><code>對的
+packing-list.zip
+└── packing-list/
+    └── SKILL.md
+
+錯的：少一層資料夾
+packing-list.zip
+└── SKILL.md
+
+錯的：多包一層
+packing-list.zip
+└── 下載的檔案/
+    └── packing-list/
+        └── SKILL.md</code></pre>
+<p>第二種是打開資料夾、全選檔案再壓縮造成的。要在外面對著<strong>資料夾本身</strong>按右鍵壓縮，Windows 和 Mac 都一樣。</p>
+<p>第三種常發生在從 GitHub 下載整個專案，或買到一包裡面有很多個 skill。先解壓縮，找到含有 <code>SKILL.md</code> 的那一層，一個 skill 壓成一個 ZIP，再分開上傳。</p>
+
+<h2 id="errors">上傳失敗的檢查順序</h2>
+<div class="table"><table>
+<tr><th>檢查</th><th>要符合什麼</th></tr>
+<tr><td>檔名</td><td>要有 <code>SKILL.md</code>。用記事本存的話，確認沒有變成 <code>SKILL.md.txt</code></td></tr>
+<tr><td>資料夾名稱</td><td>跟檔案裡的 <code>name</code> 一模一樣。重複下載時檔名多出來的 (1) 要刪掉</td></tr>
+<tr><td>name</td><td>用小寫英文、數字、連字號，最多 64 字元</td></tr>
+<tr><td>description</td><td>必填，最多 1,024 字元</td></tr>
+<tr><td>檔案大小</td><td>有上限，但說明中心沒有寫數字。太大就先拿掉圖片和範例檔</td></tr>
+</table></div>
+<p><code>name</code> 的規則，官方兩份文件寫得不一樣。<a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">說明中心</a>的範例是有空格的「Brand Guidelines」，<a href="https://claude.com/docs/skills/how-to">技術文件</a>則要求小寫加連字號。照嚴格的那份寫，兩邊都符合。</p>
+
+<h2 id="sample">沒有 skill 可以試？先用這個</h2>
+<p>建一個資料夾叫 <code>packing-list</code>，裡面放一個 <code>SKILL.md</code>，內容貼這段：</p>
+<pre><code>---
+name: packing-list
+description: 依目的地、天數和行程整理行李清單。使用者說「幫我列行李」「出差要帶什麼」「打包清單」時使用。
+---
+
+# 行李清單
+
+1. 先確認目的地、天數、行程類型。缺哪一項就問，一次問完。
+2. 分成四類列出：證件與錢、衣物、電子用品、其他。
+3. 衣物要寫數量，依天數計算。
+4. 最後另外列出「出門當天才能收」的東西，例如充電器、牙刷。
+5. 不確定當地天氣時直接說不確定，請使用者出發前查。</code></pre>
+<p>把資料夾壓成 ZIP 上傳，然後說「下週去高雄出差三天，幫我列行李」。</p>
+<p>這個範例的格式和 ZIP 結構檢查過，符合 Agent Skills 規格，但我們沒有實際上傳到 claude.ai 跑一次。</p>
+
+<h2 id="trigger">裝好了，Claude 卻不用它</h2>
+<p>Claude 靠 <code>description</code> 判斷什麼時候要用這個 skill。只寫「行李清單工具」太模糊，要把你平常會講的話寫進去，像上面範例的「出差要帶什麼」。改完重新壓縮、重新上傳。</p>
+<p>還是沒反應，就照順序看：skill 的開關有沒有打開、程式碼執行有沒有被關掉。</p>
+
+<h2 id="safety">下載別人的 skill，先打開來看</h2>
+<p>Skill 裡可以放程式，Claude 會執行。官方說明也提醒，主要的風險是夾帶惡意指令，還有把你的資料傳出去。上傳前用記事本打開 <code>SKILL.md</code>，看它要 Claude 做什麼；如果有 <code>scripts</code> 資料夾，看裡面有沒有連到不認識的網址。看不懂又不認識作者，就不要裝。</p>
+<p>自己寫的 skill 不要放密碼或 API key，因為拿到檔案的人都看得到。</p>
+
+<h2 id="manage">更新、移除，和 Claude Code 共用</h2>
+<ul>
+<li><strong>移除：</strong>打開 skill 的詳細頁，先關掉開關，再從「⋯」選 Delete。想留底就先按 Download。</li>
+<li><strong>Claude Code：</strong>用同一個帳號登入，v2.1.273 之後的版本會自動帶入你在 Claude 開啟的 skills。同步是單向的，在 Claude Code 裡新增的不會跑回網頁版。</li>
+<li><strong>ChatGPT、Gemini：</strong>這個安裝方式只適用 Claude。不過 <code>SKILL.md</code> 是純文字，可以把內容貼過去當提示詞用。</li>
+</ul>
+
+<h2 id="next">想直接用寫好的</h2>
+<p>我們做了一組繁體中文的職場 AI 工作包，有 12 個 Claude Skills（會議紀錄、週報、Email、Excel 公式等），附上傳用的 ZIP 和安裝說明，另外還有 120 句提示詞，US$9。介紹頁有三句提示詞可以免費試，先看合不合用。</p>
+<div class="actions"><a class="btn" href="/ai-work-kit/">看內容與免費試用</a></div>
+</article>
+</div>
+</main>
+
+<footer><div class="wrap"><span>AI 自媒體實驗室</span><nav class="social" aria-label="社群連結"><a href="https://www.youtube.com/@AISelfMediaLab">YouTube</a><a href="https://www.instagram.com/aiselfmedialab/">Instagram</a><a href="https://www.threads.com/@aiselfmedialab">Threads</a></nav></div></footer>
+<script>
+// 目錄標示目前讀到的章節
+const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.querySelector(a.hash));
+const mark=()=>{let i=heads.findLastIndex(h=>h.getBoundingClientRect().top<160);if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=heads.length-1;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>

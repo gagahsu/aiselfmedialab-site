@@ -7,6 +7,12 @@ YouTube 頻道「AI 自媒體實驗室」的免費資源站：把影片裡實測
 - **AI Salon**（`ai-salon/`）：把 Muse、Claude、ChatGPT、Gemini 四家訂閱版 AI 接進同一間自架辦公室聊天室的完整步驟，含可下載的建置 skill（`downloads/ai-salon-skill.md`）。
 - **職場 AI 工作包**（`ai-work-kit/`）：介紹頁與三句免費試用提示詞，購買連到 Gumroad。
 
+教學頁（`tutorials/`）回答搜尋得到的問題，文末連到相關資源：
+
+- `tutorials/gemini-custom-mcp/`：Gemini 怎麼接自訂 MCP
+- `tutorials/cloudflare-kv-free-limit/`：Cloudflare KV 免費額度用完怎麼辦
+- `tutorials/install-claude-skills/`：Claude Skills 怎麼安裝（網頁版）
+
 ## 結構
 
 - `index.html` — 首頁，資源列表
@@ -14,6 +20,7 @@ YouTube 頻道「AI 自媒體實驗室」的免費資源站：把影片裡實測
 - `404.html` — 找不到頁面時顯示。**不要刪**：沒有它，Cloudflare Pages 會把所有錯誤網址都回成首頁
 - `robots.txt`、`sitemap.xml` — 給搜尋引擎看的檔案
 - `ai-salon/index.html` — AI Salon 商品頁＋步驟
+- `tutorials/` — 教學頁。新增時複製其中一篇，並加進首頁「教學」區塊與 `sitemap.xml`；沒實測過的步驟要寫明
 - `downloads/` — 可下載的 skill 檔案
 - `functions/downloads/` — 下載計數（Pages Function）
 - `test/` — 計數的測試，`node --test test/*.test.mjs`

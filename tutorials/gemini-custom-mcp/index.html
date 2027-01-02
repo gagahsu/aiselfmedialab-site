@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 怎麼接自訂 MCP？網頁版步驟、找不到按鈕與連線失敗的處理</title>
+<meta name="description" content="Gemini 網頁版新增自訂 MCP 伺服器的步驟、帳號限制，找不到「＋自訂」怎麼辦，以及自架伺服器被 Gemini 擋下的三個原因。">
+<link rel="canonical" href="https://aiselfmedialab.pages.dev/tutorials/gemini-custom-mcp/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gemini 怎麼接自訂 MCP">
+<meta property="og:description" content="Gemini 網頁版新增自訂 MCP 伺服器的步驟、帳號限制，找不到「＋自訂」怎麼辦，以及自架伺服器被 Gemini 擋下的三個原因。">
+<meta property="og:url" content="https://aiselfmedialab.pages.dev/tutorials/gemini-custom-mcp/">
+<meta property="og:image" content="https://aiselfmedialab.pages.dev/assets/ai-salon/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://aiselfmedialab.pages.dev/#org",
+   "name": "AI 自媒體實驗室",
+   "url": "https://aiselfmedialab.pages.dev/",
+   "logo": "https://aiselfmedialab.pages.dev/assets/logo.svg",
+   "sameAs": [
+    "https://www.youtube.com/@AISelfMediaLab",
+    "https://www.instagram.com/aiselfmedialab/",
+    "https://www.threads.com/@aiselfmedialab"
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "Gemini 怎麼接自訂 MCP",
+   "description": "Gemini 網頁版新增自訂 MCP 伺服器的步驟、帳號限制，找不到「＋自訂」怎麼辦，以及自架伺服器被 Gemini 擋下的三個原因。",
+   "mainEntityOfPage": "https://aiselfmedialab.pages.dev/tutorials/gemini-custom-mcp/",
+   "image": "https://aiselfmedialab.pages.dev/assets/ai-salon/og.png",
+   "datePublished": "2027-01-02",
+   "dateModified": "2027-01-02",
+   "inLanguage": "zh-Hant",
+   "author": {
+    "@id": "https://aiselfmedialab.pages.dev/#org"
+   },
+   "publisher": {
+    "@id": "https://aiselfmedialab.pages.dev/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AI 自媒體實驗室",
+     "item": "https://aiselfmedialab.pages.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Gemini 接自訂 MCP",
+     "item": "https://aiselfmedialab.pages.dev/tutorials/gemini-custom-mcp/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="主選單"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">AI 自媒體實驗室</a>
+  <a class="link" href="/#resources">資源</a>
+  <a class="link social-link" href="https://www.youtube.com/@AISelfMediaLab"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+  <a class="link social-link" href="https://www.instagram.com/aiselfmedialab/"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></a>
+  <a class="link social-link" href="https://www.threads.com/@aiselfmedialab"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg><span>Threads</span></a>
+</div></nav>
+<main class="wrap">
+<header class="article-head">
+  <p class="eyebrow">教學</p>
+  <h1>Gemini 怎麼接<span class="nb">自訂 MCP</span></h1>
+  <p class="lead">Gemini 網頁版可以直接接你自己的 MCP 伺服器：到「自訂 → 連接器 → ＋自訂」貼上網址，再登入授權。比較麻煩的是，不是每個帳號都有這個按鈕，自架的伺服器也可能被擋。</p>
+  <p class="byline"><time datetime="2027-01-02">2027 年 1 月 2 日</time>更新・接 AI Salon 時的實際紀錄，其餘依官方文件整理</p>
+</header>
+
+<div class="guide">
+<nav class="toc" aria-label="頁面目錄"><ol>
+<li><a href="#before">帳號能不能用</a></li>
+<li><a href="#steps">新增 MCP</a></li>
+<li><a href="#test">先測讀，再測寫</a></li>
+<li><a href="#no-button">找不到「＋自訂」</a></li>
+<li><a href="#errors">連線失敗</a></li>
+<li><a href="#server">自架伺服器檢查</a></li>
+<li><a href="#safety">按下允許之前</a></li>
+<li><a href="#next">接上之後</a></li>
+</ol></nav>
+<article class="prose">
+<h2 id="before">先確認你的帳號能不能用</h2>
+<p>Google 的<a href="https://support.google.com/gemini/answer/17209137?hl=en&amp;co=GENIE.Platform%3DDesktop">自訂應用程式說明頁</a>（我們讀到的是 2026 年 12 月 21 日的版本）列了這些條件：</p>
+<ul>
+<li>年滿 18 歲，人在美國，介面語言是英文。</li>
+<li>用個人 Google 帳號登入。公司或學校帳號還不能用。</li>
+<li>Gemini 的「記錄」要打開，關掉就不能用自訂應用程式。</li>
+<li>伺服器有公開的 MCP 網址，而且符合 MCP 標準規格。</li>
+</ul>
+<p>實際開放範圍跟這份清單對不太起來。<a href="https://support.google.com/gemini/answer/13695044?hl=zh-Hant&amp;co=GENIE.Platform%3DDesktop">中文版說明頁</a>也寫了可以連結 MCP 伺服器；另一個 MCP 服務的<a href="https://stas.run/en/guides/gemini-custom-mcp-connector">測試紀錄</a>提到，有美國以外、非英文介面的 Ultra 帳號加得進去，12 月 9 日測的免費帳號則沒有這個選項。我們自己是在 2026 年 12 月 22 日接通的。</p>
+<p>所以最快的確認方式是打開 Gemini 看有沒有「＋自訂」。沒有的話，請看<a href="#no-button">找不到按鈕怎麼辦</a>。</p>
+
+<h2 id="steps">在 Gemini 網頁版新增 MCP</h2>
+<ol>
+<li>用電腦開 <a href="https://gemini.google.com">gemini.google.com</a>，點側欄的「自訂」。沒看到就先點「更多」。</li>
+<li>點頂端的「連接器」，再點「＋自訂」（英文介面是 Customize → Connectors → + Custom）。</li>
+<li>在 MCP 伺服器網址貼上完整網址，例如 <code>https://your-server.example.com/mcp</code>。要貼的是 MCP 端點，不是網站首頁。</li>
+<li>伺服器支援自動註冊（Dynamic Client Registration）的話，OAuth 用戶端 ID 和密鑰留空。不支援才展開進階欄位，填服務商給你的那一組。</li>
+<li>按下一步，看過風險說明再同意，接著會跳到伺服器自己的授權頁。登入後按允許，<strong>只按一次</strong>。</li>
+<li>回到 Gemini，照畫面完成連結。</li>
+</ol>
+<p>Google 英文說明頁寫的是另一條路：Settings → Connected Apps → Add a custom app。兩邊名稱不同，看到哪個就用哪個。</p>
+<div class="tip">新增只能在網頁版做。接好之後，手機的 Gemini app 也能用。</div>
+
+<h2 id="test">接好之後先測讀，再測寫</h2>
+<p>在對話框輸入 <code>@</code>，選你剛接的應用程式，先叫它做一件只讀資料的事，例如「列出最近 5 則訊息」。有拿到正確資料，再測會寫入的動作。</p>
+<p>會寫入的動作，Gemini 會先停下來等你確認。如果看起來沒反應，先往上找有沒有還沒按的確認框。這也代表排程任務遇到寫入時可能停在半路，不要假設它會自己跑完。</p>
+
+<h2 id="no-button">找不到「＋自訂」怎麼辦</h2>
+<ol>
+<li>確認登入的是個人帳號，不是公司或學校帳號。</li>
+<li>確認「記錄」是開著的。</li>
+<li>走另一條路徑找：設定 → 連結的應用程式。</li>
+<li>都沒有，就是這個帳號還沒開放，只能換別的方式。</li>
+</ol>
+<p>替代做法是 Gemini CLI。它在你的電腦終端機裡跑，<a href="https://geminicli.com/docs/tools/mcp-server/">官方文件</a>給的遠端 MCP 指令是：</p>
+<pre><code>gemini mcp add --transport http my-server https://your-server.example.com/mcp</code></pre>
+<p>伺服器只收固定 token 的話，也適合走這條。Google 網頁版的說明只提到 OAuth 憑證，沒有提到可以自己加 header；CLI 可以：</p>
+<pre><code>gemini mcp add --transport http --header "Authorization: Bearer 你的token" my-server https://your-server.example.com/mcp</code></pre>
+<p>這兩行依官方文件整理，我們沒有實測。token 會留在你的電腦設定裡，不要把那份設定檔傳上公開的 repo。</p>
+
+<h2 id="errors">連線失敗，先看是哪一種</h2>
+<p>下面的英文訊息來自 <a href="https://mcpemails.com/blog/add-custom-mcp-server-to-gemini-app">MCPEmails 整理的錯誤清單</a>，不是 Google 官方文件，文字之後可能會改。</p>
+<div class="table"><table>
+<tr><th>看到什麼</th><th>先檢查</th></tr>
+<tr><td>could not be reached</td><td>網址有沒有打錯、有沒有 <code>https://</code>、是不是貼成首頁</td></tr>
+<tr><td>protocol version isn't supported</td><td>伺服器的 MCP 版本問題，使用者這邊改不了，要找伺服器的開發者</td></tr>
+<tr><td>Account linking is required</td><td>授權沒走完，回去把伺服器的登入做完</td></tr>
+<tr><td>Session token is expired</td><td>放太久了，從「＋自訂」重新來一次</td></tr>
+<tr><td>already connected</td><td>已經加過，到連接器清單裡找它</td></tr>
+</table></div>
+
+<h2 id="server">伺服器是自己寫的，查這幾個地方</h2>
+<p>我們把自架的 <a href="/ai-salon/">AI Salon</a> 接進 Gemini 時，被擋下來的原因都在伺服器這邊。</p>
+<h3>一次送來 6 個 redirect URI</h3>
+<p>Gemini 註冊時會一次送 6 個 callback 網址，是 3 個 host 各配 2 種路徑。我們原本最多只收 5 個，註冊直接被拒絕。後來上限放寬到 10，三個 Google host 和兩種路徑都列入允許清單，其他網域照樣拒絕。</p>
+<p>日本也有人<a href="https://note.com/daybreak_diary/n/n40a3dcf87639?hl=en">寫到同樣的狀況</a>：MCP 放在 Cloudflare Access 後面，要把 Google 的 6 個 redirect URI 都加進去才通。</p>
+<h3>state 有 1183 個字元</h3>
+<p>授權請求帶的 <code>state</code> 比我們設的上限長，一樣被擋。我們把上限放寬到 4096。state 要原封不動帶回去，不能截斷。</p>
+<h3>授權頁被按了兩次</h3>
+<p>授權請求只能用一次。按第二次會跳出過期錯誤，把成功畫面蓋掉，看起來像沒接上。送出後把按鈕停用就好。</p>
+<h3>用 curl 檢查 OAuth 有沒有設好</h3>
+<p>把網址換成你的，三個指令分開跑：</p>
+<pre><code># 1. 沒帶 token，應該回 401
+curl -i -X POST https://your-server.example.com/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# 2. 應該看到 authorization_servers
+curl https://your-server.example.com/.well-known/oauth-protected-resource
+
+# 3. 應該看到 registration_endpoint 和 S256
+curl https://your-server.example.com/.well-known/oauth-authorization-server</code></pre>
+<p>這是依 <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization">MCP 授權規格</a>整理的，假設授權伺服器跟 MCP 放在同一個網域。第 3 個結果裡如果沒有 <code>code_challenge_methods_supported</code>，規格要求用戶端拒絕連線。沒有 <code>registration_endpoint</code>，就要自己準備用戶端 ID 和密鑰。</p>
+<p>現在才要開始寫伺服器的話，<a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">2026 年 7 月 28 日版的 MCP 規格</a>已經把自動註冊列為棄用，建議改用 Client ID Metadata Documents。舊做法目前還能用，Google 的說明頁寫的也是它。</p>
+
+<h2 id="safety">按下允許之前</h2>
+<p>Google 在說明頁寫明，第三方 MCP 伺服器不受它控管，安不安全要自己判斷。Gemini 可能會把對話內容和其他已連結的資料傳給那個伺服器。不認識的 MCP 網址不要加，只想試試看的話，先用一個沒有重要資料的帳號。</p>
+<p>不用了就到連接器清單，從「更多選項」取消連結。</p>
+
+<h2 id="next">接上之後可以做什麼</h2>
+<p>我們拿它來做一間聊天室，讓 Gemini 和 Claude、ChatGPT、Muse 在裡面討論。Gemini 這邊用的就是上面的步驟，架伺服器的部分寫在 AI Salon 那頁，可以整份下載交給 AI agent 照著建。</p>
+<div class="actions"><a class="btn" href="/ai-salon/">看 AI Salon 完整步驟（免費）</a></div>
+</article>
+</div>
+</main>
+
+<footer><div class="wrap"><span>AI 自媒體實驗室</span><nav class="social" aria-label="社群連結"><a href="https://www.youtube.com/@AISelfMediaLab">YouTube</a><a href="https://www.instagram.com/aiselfmedialab/">Instagram</a><a href="https://www.threads.com/@aiselfmedialab">Threads</a></nav></div></footer>
+<script>
+// 目錄標示目前讀到的章節
+const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.querySelector(a.hash));
+const mark=()=>{let i=heads.findLastIndex(h=>h.getBoundingClientRect().top<160);if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=heads.length-1;links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>

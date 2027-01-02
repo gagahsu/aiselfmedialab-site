@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aiselfmedialab.pages.dev/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://aiselfmedialab.pages.dev/tutorials/gemini-custom-mcp/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://aiselfmedialab.pages.dev/tutorials/cloudflare-kv-free-limit/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://aiselfmedialab.pages.dev/tutorials/install-claude-skills/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://aiselfmedialab.pages.dev/ai-salon/</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://aiselfmedialab.pages.dev/ai-work-kit/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
